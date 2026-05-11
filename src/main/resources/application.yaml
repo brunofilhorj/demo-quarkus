@@ -1,0 +1,27 @@
+quarkus:
+  http:
+    port: 8080
+  kafka:
+    devservices:
+      enabled: false
+
+brokers:
+  sqs:
+    endpoint: http://localhost:4566
+    region: us-east-1
+    queues:
+      orders-created-queue: orders-created-queue
+      orders-updated-queue: orders-updated-queue
+      orders-deleted-queue: orders-deleted-queue
+    poll:
+      threads: 2
+      max-messages: 10
+  kafka:
+    bootstrap-servers: localhost:9092
+    poll:
+      threads: 2
+      max-records: 10
+    topics:
+      orders-created-topic: orders-created-topic
+    group-id: orders-consumer-group
+
